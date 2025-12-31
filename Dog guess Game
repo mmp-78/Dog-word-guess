@@ -1,0 +1,154 @@
+dog-word-guess/
+├── index.html
+├── style.css
+├── script.js
+└── README.md
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <title>Dog Word Guess</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="game-container">
+    <h1>🐶 Dog Word Guess</h1>
+    <p>Gæt hunderacen bogstav for bogstav</p>
+
+    <div id="wordDisplay" class="word"></div>
+
+    <input type="text" id="letterInput" maxlength="1" placeholder="Bogstav">
+    <button onclick="guessLetter()">Gæt</button>
+
+    <p id="message"></p>
+    <p>Forkerte gæt: <span id="wrongGuesses">0</span></p>
+
+    <button onclick="resetGame()">Nyt spil</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+body {
+    font-family: Arial, sans-serif;
+    background: #1e1e1e;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.game-container {
+    background: #2c2c2c;
+    padding: 25px;
+    border-radius: 10px;
+    width: 320px;
+    text-align: center;
+}
+
+.word {
+    font-size: 24px;
+    letter-spacing: 5px;
+    margin: 20px 0;
+}
+
+input {
+    padding: 8px;
+    width: 50px;
+    text-align: center;
+    font-size: 18px;
+}
+
+button {
+    padding: 8px 12px;
+    margin: 5px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background: #ff9800;
+    color: #000;
+}
+
+button:hover {
+    background: #ffc107;
+}
+const words = [
+    "BULLY",
+    "LABRADOR",
+    "ROTTWEILER",
+    "DOBERMAN",
+    "PITBULL"
+];
+
+let chosenWord = "";
+let displayWord = [];
+let wrongGuesses = 0;
+
+function startGame() {
+    chosenWord = words[Math.floor(Math.random() * words.length)];
+    displayWord = Array(chosenWord.length).fill("_");
+    wrongGuesses = 0;
+    updateDisplay();
+}
+
+function updateDisplay() {
+    document.getElementById("wordDisplay").textContent = displayWord.join(" ");
+    document.getElementById("wrongGuesses").textContent = wrongGuesses;
+}
+
+function guessLetter() {
+    const input = document.getElementById("letterInput");
+    const letter = input.value.toUpperCase();
+    input.value = "";
+
+    if (!letter) return;
+
+    if (chosenWord.includes(letter)) {
+        for (let i = 0; i < chosenWord.length; i++) {
+            if (chosenWord[i] === letter) {
+                displayWord[i] = letter;
+            }
+        }
+        document.getElementById("message").textContent = "Korrekt!";
+    } else {
+        wrongGuesses++;
+        document.getElementById("message").textContent = "Forkert!";
+    }
+
+    updateDisplay();
+
+    if (!displayWord.includes("_")) {
+        document.getElementById("message").textContent = "🎉 Du vandt!";
+    }
+
+    if (wrongGuesses >= 6) {
+        document.getElementById("message").textContent =
+            "💀 Tabt! Ordet var: " + chosenWord;
+    }
+}
+
+
+function resetGame() {
+    startGame();
+    document.getElementById("message").textContent = "";
+}
+
+startGame();
+# Dog Word Guess 🐶
+
+Et simpelt browser-spil hvor du gætter hunderacer bogstav for bogstav.
+
+## Funktioner
+- Tilfældigt ord
+- Visuel feedback
+- Nulstilling af spil
+- Fungerer på mobil og desktop
+
+## Sådan bruges det
+1. Åbn `index.html` i en browser
+2. Gæt bogstaver
+3. Hav det sjovt
+
+Lavet til læring og videreudvikling.
